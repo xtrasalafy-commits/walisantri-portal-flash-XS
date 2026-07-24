@@ -117,6 +117,69 @@ app.get('/api/santri', async (req, res) => {
   }
 });
 
+// Create santri
+app.post('/api/santri', async (req, res) => {
+  try {
+    const { nis, nama_lengkap, jenis_kelamin, tanggal_lahir, kelas, kamar, halaqah, wali_id, nama_wali, status } = req.body;
+    const id = 'snt_' + Date.now();
+    const result = await query(
+      `INSERT INTO santri (id, nis, nama_lengkap, jenis_kelamin, tanggal_lahir, kelas, kamar, halaqah, wali_id, nama_wali, status)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) RETURNING *`,
+      [id, nis, nama_lengkap, jenis_kelamin, tanggal_lahir, kelas, kamar, halaqah, wali_id, nama_wali, status]
+    );
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error('Insert santri error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
+// Update santri
+app.put('/api/santri/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { nis, nama_lengkap, jenis_kelamin, tanggal_lahir, kelas, kamar, halaqah, wali_id, nama_wali, status } = req.body;
+    const setClauses = [];
+    const values = [];
+    let paramIndex = 1;
+
+    if (nis) { setClauses.push(`nis = $${paramIndex}`); values.push(nis); paramIndex++; }
+    if (nama_lengkap) { setClauses.push(`nama_lengkap = $${paramIndex}`); values.push(nama_lengkap); paramIndex++; }
+    if (jenis_kelamin) { setClauses.push(`jenis_kelamin = $${paramIndex}`); values.push(jenis_kelamin); paramIndex++; }
+    if (tanggal_lahir) { setClauses.push(`tanggal_lahir = $${paramIndex}`); values.push(tanggal_lahir); paramIndex++; }
+    if (kelas) { setClauses.push(`kelas = $${paramIndex}`); values.push(kelas); paramIndex++; }
+    if (kamar) { setClauses.push(`kamar = $${paramIndex}`); values.push(kamar); paramIndex++; }
+    if (halaqah) { setClauses.push(`halaqah = $${paramIndex}`); values.push(halaqah); paramIndex++; }
+    if (wali_id) { setClauses.push(`wali_id = $${paramIndex}`); values.push(wali_id); paramIndex++; }
+    if (nama_wali) { setClauses.push(`nama_wali = $${paramIndex}`); values.push(nama_wali); paramIndex++; }
+    if (status) { setClauses.push(`status = $${paramIndex}`); values.push(status); paramIndex++; }
+
+    if (setClauses.length === 0) {
+      return res.status(400).json({ error: 'Tidak ada data yang diubah' });
+    }
+
+    values.push(id);
+    const sql = `UPDATE santri SET ${setClauses.join(', ')} WHERE id = $${paramIndex} RETURNING *`;
+    const result = await query(sql, values);
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error('Update santri error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
+// Delete santri
+app.delete('/api/santri/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await query('DELETE FROM santri WHERE id = $1', [id]);
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Delete santri error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
 // Get nilai by santri_id
 app.get('/api/nilai/santri/:santriId', async (req, res) => {
   try {
@@ -364,13 +427,72 @@ app.post('/api/audit-logs', async (req, res) => {
   }
 });
 
+// Get statistics for super admin dashboard
+app.get('/api/stats', async (req, res) => {
+  try {
+    const totalSantri = await query('SELECT COUNT(*) as count FROM santri');
+    const totalWali = await query('SELECT COUNT(*) as count FROM wali');
+    const totalUstadz = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'ustadz'");
+    const totalPembayaranLunas = await query("SELECT COUNT(*) as count FROM pembayaran WHERE status = 'LUNAS'");
+    const totalPembayaranBelumBayar = await query("SELECT COUNT(*) as count FROM pembayaran WHERE status != 'LUNAS'");
+    const totalPengumuman = await query('SELECT COUNT(*) as count FROM pengumuman');
+    const totalNilai = await query('SELECT COUNT(*) as count FROM nilai_akademik');
+    const totalHafalan = await query('SELECT COUNT(*) as count FROM setoran_hafalan');
+    const totalBendahara = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'bendahara'");
+    const totalPimpinan = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'pimpinan'");
+    const totalAdmin = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'admin'");
+    const totalSuperAdmin = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'superadmin'");
+    const totalKesehatan = await query("SELECT COUNT(*) as count FROM profiles WHERE role = 'kesehatan'");
+
+    res.json({
+      totalSantri: parseInt(totalSantri.rows[0].count),
+      totalWali: parseInt(totalWali.rows[0].count),
+      totalUstadz: parseInt(totalUstadz.rows[0].count),
+      totalPembayaranLunas: parseInt(totalPembayaranLunas.rows[0].count),
+      totalPembayaranBelumBayar: parseInt(totalPembayaranBelumBayar.rows[0].count),
+      totalPengumuman: parseInt(totalPengumuman.rows[0].count),
+      totalNilai: parseInt(totalNilai.rows[0].count),
+      totalHafalan: parseInt(totalHafalan.rows[0].count),
+      totalBendahara: parseInt(totalBendahara.rows[0].count),
+      totalPimpinan: parseInt(totalPimpinan.rows[0].count),
+      totalAdmin: parseInt(totalAdmin.rows[0].count),
+      totalSuperAdmin: parseInt(totalSuperAdmin.rows[0].count),
+      totalKesehatan: parseInt(totalKesehatan.rows[0].count),
+    });
+  } catch (error) {
+    console.error('Get stats error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
 // Get all profiles (for super admin user management)
 app.get('/api/profiles/all', async (req, res) => {
   try {
-    const result = await query('SELECT id, user_id, email, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active, created_at FROM profiles ORDER BY created_at DESC');
+    const result = await query('SELECT id, user_id, email, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active FROM profiles ORDER BY id');
     res.json(result.rows);
   } catch (error) {
     console.error('Get all profiles error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
+// Create profile
+app.post('/api/profiles', async (req, res) => {
+  try {
+    const { email, nama_lengkap, role, no_hp, password } = req.body;
+    if (!email || !nama_lengkap || !role) {
+      return res.status(400).json({ error: 'Email, nama_lengkap, dan role wajib diisi' });
+    }
+    const id = 'usr_' + Date.now();
+    const user_id = id;
+    const result = await query(
+      `INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id, user_id, email, nama_lengkap, role, no_hp, pondok_id, is_active`,
+      [id, user_id, email.toLowerCase(), password || null, nama_lengkap, role, no_hp || null, 'arrhman_alfirdaus_01', true]
+    );
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error('Create profile error:', error);
     res.status(500).json({ error: 'Terjadi kesalahan server' });
   }
 });
