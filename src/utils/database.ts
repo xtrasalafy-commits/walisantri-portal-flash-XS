@@ -1,212 +1,118 @@
-import { supabase } from './supabase';
-import { Santri, NilaiAkademik, SetoranHafalan, Kesehatan, Pembayaran, PelanggaranPrestasi, Pengumuman, Notifikasi, AuditLog, Wali } from '../types/database';
+const API_BASE = 'http://localhost:3000/api';
 
 export const db = {
-  async getSantriByWali(waliId: string): Promise<Santri[]> {
-    const { data, error } = await supabase
-      .from('santri')
-      .select('*')
-      .eq('wali_id', waliId)
-      .order('nama_lengkap');
-    if (error) throw error;
-    return data || [];
+  async get(path) {
+    const res = await fetch(`${API_BASE}${path}`);
+    if (!res.ok) throw new Error(`Failed GET ${path}`);
+    return res.json();
   },
 
-  async getAllSantri(): Promise<Santri[]> {
-    const { data, error } = await supabase
-      .from('santri')
-      .select('*')
-      .order('nama_lengkap');
-    if (error) throw error;
-    return data || [];
+  async post(path, body) {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`Failed POST ${path}`);
+    return res.json();
   },
 
-  async getNilaiBySantri(santriId: string): Promise<NilaiAkademik[]> {
-    const { data, error } = await supabase
-      .from('nilai_akademik')
-      .select('*')
-      .eq('santri_id', santriId)
-      .order('tanggal', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async put(path, body) {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    if (!res.ok) throw new Error(`Failed PUT ${path}`);
+    return res.json();
   },
 
-  async getHafalanBySantri(santriId: string): Promise<SetoranHafalan[]> {
-    const { data, error } = await supabase
-      .from('setoran_hafalan')
-      .select('*')
-      .eq('santri_id', santriId)
-      .order('tanggal', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getAllSantri() {
+    return this.get('/santri');
   },
 
-  async getKesehatanBySantri(santriId: string): Promise<Kesehatan[]> {
-    const { data, error } = await supabase
-      .from('kesehatan')
-      .select('*')
-      .eq('santri_id', santriId)
-      .order('tanggal', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getSantriByWali(waliId) {
+    return this.get(`/santri/wali/${waliId}`);
   },
 
-  async getPembayaranBySantri(santriId: string): Promise<Pembayaran[]> {
-    const { data, error } = await supabase
-      .from('pembayaran')
-      .select('*')
-      .eq('santri_id', santriId)
-      .order('tanggal_tagihan', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getNilaiBySantri(santriId) {
+    return this.get(`/nilai/santri/${santriId}`);
   },
 
-  async getPelanggaranPrestasiBySantri(santriId: string): Promise<PelanggaranPrestasi[]> {
-    const { data, error } = await supabase
-      .from('pelanggaran_prestasi')
-      .select('*')
-      .eq('santri_id', santriId)
-      .order('tanggal', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getHafalanBySantri(santriId) {
+    return this.get(`/hafalan/santri/${santriId}`);
   },
 
-  async getAllPengumuman(): Promise<Pengumuman[]> {
-    const { data, error } = await supabase
-      .from('pengumuman')
-      .select('*')
-      .order('is_pinned', { ascending: false })
-      .order('tanggal', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getKesehatanBySantri(santriId) {
+    return this.get(`/kesehatan/santri/${santriId}`);
   },
 
-  async getNotifikasiByUser(userId: string): Promise<Notifikasi[]> {
-    const { data, error } = await supabase
-      .from('notifikasi')
-      .select('*')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getPembayaranBySantri(santriId) {
+    return this.get(`/pembayaran/santri/${santriId}`);
   },
 
-  async getAllAuditLogs(): Promise<AuditLog[]> {
-    const { data, error } = await supabase
-      .from('audit_log')
-      .select('*')
-      .order('timestamp', { ascending: false });
-    if (error) throw error;
-    return data || [];
+  async getPelanggaranPrestasiBySantri(santriId) {
+    return this.get(`/pelanggaran/santri/${santriId}`);
   },
 
-  async getWaliByUserId(userId: string): Promise<Wali | null> {
-    const { data, error } = await supabase
-      .from('wali')
-      .select('*')
-      .eq('user_id', userId)
-      .single();
-    if (error) return null;
+  async getAllPengumuman() {
+    return this.get('/pengumuman');
+  },
+
+  async getNotifikasiByUser(userId) {
+    return this.get(`/notifikasi/user/${userId}`);
+  },
+
+  async getAllAuditLogs() {
+    return this.get('/audit-logs');
+  },
+
+  async getWaliByUserId(userId) {
+    return this.get(`/wali/user/${userId}`);
+  },
+
+  async insertNilai(item) {
+    return this.post('/nilai', item);
+  },
+
+  async insertHafalan(item) {
+    return this.post('/hafalan', item);
+  },
+
+  async insertKesehatan(item) {
+    return this.post('/kesehatan', item);
+  },
+
+  async insertPembayaran(item) {
+    return this.post('/pembayaran', item);
+  },
+
+  async updatePembayaranStatus(id, status, tanggal_bayar, no_kwitansi) {
+    return this.put(`/pembayaran/${id}/status`, { status, tanggal_bayar, no_kwitansi });
+  },
+
+  async insertPelanggaranPrestasi(item) {
+    return this.post('/pelanggaran', item);
+  },
+
+  async insertPengumuman(item) {
+    return this.post('/pengumuman', item);
+  },
+
+  async markNotifikasiAsRead(id) {
+    return this.put(`/notifikasi/${id}/read`, {});
+  },
+
+  async insertAuditLog(item) {
+    return this.post('/audit-logs', item);
+  },
+
+  async getProfileByRole(role) {
+    const data = await this.get(`/profiles/role/${role}`);
     return data;
   },
 
-  async insertNilai(item: Omit<NilaiAkademik, 'id'>): Promise<NilaiAkademik> {
-    const { data, error } = await supabase
-      .from('nilai_akademik')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async insertHafalan(item: Omit<SetoranHafalan, 'id'>): Promise<SetoranHafalan> {
-    const { data, error } = await supabase
-      .from('setoran_hafalan')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async insertKesehatan(item: Omit<Kesehatan, 'id'>): Promise<Kesehatan> {
-    const { data, error } = await supabase
-      .from('kesehatan')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async insertPembayaran(item: Omit<Pembayaran, 'id'>): Promise<Pembayaran> {
-    const { data, error } = await supabase
-      .from('pembayaran')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async updatePembayaranStatus(id: string, status: Pembayaran['status'], tanggal_bayar?: string, no_kwitansi?: string): Promise<Pembayaran> {
-    const updateData: any = { status };
-    if (tanggal_bayar) updateData.tanggal_bayar = tanggal_bayar;
-    if (no_kwitansi) updateData.no_kwitansi = no_kwitansi;
-    
-    const { data, error } = await supabase
-      .from('pembayaran')
-      .update(updateData)
-      .eq('id', id)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async insertPelanggaranPrestasi(item: Omit<PelanggaranPrestasi, 'id'>): Promise<PelanggaranPrestasi> {
-    const { data, error } = await supabase
-      .from('pelanggaran_prestasi')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async insertPengumuman(item: Omit<Pengumuman, 'id'>): Promise<Pengumuman> {
-    const { data, error } = await supabase
-      .from('pengumuman')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async markNotifikasiAsRead(id: string): Promise<void> {
-    const { error } = await supabase
-      .from('notifikasi')
-      .update({ dibaca: true })
-      .eq('id', id);
-    if (error) throw error;
-  },
-
-  async insertAuditLog(item: Omit<AuditLog, 'id'>): Promise<AuditLog> {
-    const { data, error } = await supabase
-      .from('audit_log')
-      .insert(item)
-      .select()
-      .single();
-    if (error) throw error;
-    return data;
-  },
-
-  async seedInitialData(): Promise<void> {
-    const { error } = await supabase.rpc('seed_initial_data');
-    if (error) {
-      console.error('Error seeding data:', error);
-    }
+  async seedInitialData() {
+    return this.post('/seed', {});
   }
 };

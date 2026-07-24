@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DataProvider, useData } from './context/DataContext';
 import { Navbar } from './components/Navbar';
@@ -113,23 +113,21 @@ const MainLayout: React.FC = () => {
   );
 };
 
-export function App() {
+const AppContent: React.FC = () => {
   const { isAuthenticated } = useAuth();
 
   if (!isAuthenticated) {
-    return (
-      <AuthProvider>
-        <DataProvider>
-          <LoginView />
-        </DataProvider>
-      </AuthProvider>
-    );
+    return <LoginView />;
   }
 
+  return <MainLayout />;
+};
+
+export function App() {
   return (
     <AuthProvider>
       <DataProvider>
-        <MainLayout />
+        <AppContent />
       </DataProvider>
     </AuthProvider>
   );

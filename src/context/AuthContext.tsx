@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile, UserRole } from '../types/database';
-import { supabase } from '../utils/supabase';
+import { db } from '../utils/database';
 
 interface AuthContextType {
   currentUser: UserProfile | null;
@@ -41,29 +41,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('email', email.toLowerCase())
-        .single();
+      const result = await db.post('/auth/login', { email });
 
-      if (error || !data) {
+      if (!result.success) {
         return {
           success: false,
-          message: 'Email atau kata sandi tidak sesuai. Silakan periksa kembali atau hubungi Administrator Pondok.'
+          message: result.message || 'Email tidak ditemukan'
         };
       }
 
       const user: UserProfile = {
-        id: data.id,
-        user_id: data.user_id,
-        email: data.email,
-        nama_lengkap: data.nama_lengkap,
-        role: data.role as UserRole,
-        no_hp: data.no_hp,
-        pondok_id: data.pondok_id,
-        avatar_url: data.avatar_url,
-        is_active: data.is_active
+        id: result.data.id,
+        user_id: result.data.user_id,
+        email: result.data.email,
+        nama_lengkap: result.data.nama_lengkap,
+        role: result.data.role as UserRole,
+        no_hp: result.data.no_hp,
+        pondok_id: result.data.pondok_id,
+        avatar_url: result.data.avatar_url,
+        is_active: result.data.is_active
       };
 
       setCurrentUser(user);
@@ -82,14 +78,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const switchRole = async (role: UserRole) => {
     try {
-      const { data, error } = await supabase
-        .from('profiles')
-        .select('*')
-        .eq('role', role)
-        .limit(1)
-        .single();
+      const data = await db.getProfileByRole(role);
 
-      if (error || !data) {
+      if (!data) {
         return;
       }
 
