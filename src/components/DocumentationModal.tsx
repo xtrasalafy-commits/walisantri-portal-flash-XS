@@ -45,7 +45,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ onClose 
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-fadeIn no-print">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn no-print">
       <div className="bg-white w-full max-w-4xl rounded-3xl shadow-2xl border border-emerald-200 overflow-hidden flex flex-col max-h-[92vh]">
         
         {/* Header */}
@@ -79,7 +79,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ onClose 
           <button
             onClick={() => setActiveDocTab('panduan')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-              activeDocTab === 'panduan' ? 'bg-emerald-800 text-white shadow-xs' : 'hover:bg-slate-200'
+              activeDocTab === 'panduan' ? 'bg-emerald-800 text-white shadow-sm' : 'hover:bg-slate-200'
             }`}
           >
             📖 Panduan Pengguna
@@ -87,7 +87,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ onClose 
           <button
             onClick={() => setActiveDocTab('arsitektur')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-              activeDocTab === 'arsitektur' ? 'bg-emerald-800 text-white shadow-xs' : 'hover:bg-slate-200'
+              activeDocTab === 'arsitektur' ? 'bg-emerald-800 text-white shadow-sm' : 'hover:bg-slate-200'
             }`}
           >
             🏗️ Arsitektur & Database
@@ -95,7 +95,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ onClose 
           <button
             onClick={() => setActiveDocTab('rls')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-              activeDocTab === 'rls' ? 'bg-emerald-800 text-white shadow-xs' : 'hover:bg-slate-200'
+              activeDocTab === 'rls' ? 'bg-emerald-800 text-white shadow-sm' : 'hover:bg-slate-200'
             }`}
           >
             🛡️ Keamanan Supabase RLS
@@ -103,7 +103,7 @@ export const DocumentationModal: React.FC<DocumentationModalProps> = ({ onClose 
           <button
             onClick={() => setActiveDocTab('download')}
             className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-              activeDocTab === 'download' ? 'bg-amber-500 text-emerald-950 shadow-xs' : 'hover:bg-slate-200'
+              activeDocTab === 'download' ? 'bg-amber-500 text-emerald-950 shadow-sm' : 'hover:bg-slate-200'
             }`}
           >
             📦 Unduh Source Code

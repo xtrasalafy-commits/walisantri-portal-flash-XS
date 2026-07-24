@@ -19,7 +19,7 @@ export const AdminManagementView: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <Users className="w-6 h-6 text-slate-800" />
@@ -60,7 +60,7 @@ export const AdminManagementView: React.FC = () => {
 
       {/* Tab 1: Master Santri */}
       {activeTab === 'master' && (
-        <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead className="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
@@ -113,7 +113,7 @@ export const AdminManagementView: React.FC = () => {
 
       {/* Tab 2: RLS Inspector */}
       {activeTab === 'rls' && (
-        <div className="bg-white rounded-2xl border border-emerald-100 p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-2xl border border-emerald-100 p-6 shadow-sm space-y-4">
           <div className="flex items-center gap-2 text-emerald-900 font-bold">
             <ShieldCheck className="w-5 h-5 text-emerald-700" />
             <h3>Supabase Row Level Security (RLS) Policies Inspector</h3>
@@ -143,7 +143,7 @@ export const AdminManagementView: React.FC = () => {
 
       {/* Tab 3: Security Audit Logs */}
       {activeTab === 'audit' && (
-        <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+        <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
           <div className="p-4 bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-800">
             Log Aktivitas & Riwayat Mutasi Data Terenkripsi
           </div>

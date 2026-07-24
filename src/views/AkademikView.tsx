@@ -43,7 +43,7 @@ export const AkademikView: React.FC<AkademikViewProps> = ({ onOpenRapor }) => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
         <div>
           <h2 className="text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <Award className="w-6 h-6 text-emerald-800" />
@@ -58,14 +58,14 @@ export const AkademikView: React.FC<AkademikViewProps> = ({ onOpenRapor }) => {
           {canEdit && (
             <button
               onClick={() => setShowAddModal(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs shadow-sm transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Input Nilai Baru
             </button>
           )}
           <button
             onClick={onOpenRapor}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs shadow-sm transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4" /> Unduh Rapor Digital
           </button>
@@ -73,7 +73,7 @@ export const AkademikView: React.FC<AkademikViewProps> = ({ onOpenRapor }) => {
       </div>
 
       {/* Nilai Table */}
-      <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
         <div className="p-4 bg-emerald-50/60 border-b border-emerald-100 flex items-center justify-between">
           <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider">
             Daftar Capaian Nilai Semester Genap 2025/2026
@@ -118,7 +118,7 @@ export const AkademikView: React.FC<AkademikViewProps> = ({ onOpenRapor }) => {
 
       {/* Input Modal for Ustadz/Admin */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 animate-fadeIn">
             <h3 className="text-base font-extrabold text-slate-800 mb-4">Input Nilai Akademik Santri</h3>
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">

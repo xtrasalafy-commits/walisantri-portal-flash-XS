@@ -13,7 +13,7 @@ export const KeuanganView: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
         <div>
           <h2 className="text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <CreditCard className="w-6 h-6 text-teal-700" />
@@ -30,7 +30,7 @@ export const KeuanganView: React.FC = () => {
       </div>
 
       {/* Bill List */}
-      <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
         <div className="p-4 bg-emerald-50/60 border-b border-emerald-100 flex items-center justify-between">
           <span className="text-xs font-bold text-emerald-900 uppercase tracking-wider">
             Rincian Tagihan & Status Pembayaran
@@ -85,7 +85,7 @@ export const KeuanganView: React.FC = () => {
                       {item.status === 'BELUM BAYAR' ? (
                         <button
                           onClick={() => updateStatusPembayaran(item.id, 'LUNAS')}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[11px] shadow-xs cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-[11px] shadow-sm cursor-pointer"
                         >
                           Verifikasi LUNAS
                         </button>

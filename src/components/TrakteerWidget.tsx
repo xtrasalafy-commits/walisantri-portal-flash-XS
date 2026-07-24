@@ -39,7 +39,7 @@ export const TrakteerWidget: React.FC = () => {
             <Coffee className="w-4 h-4 text-amber-300" />
           </div>
           <div className="text-left">
-            <span className="text-[11px] sm:text-xs font-extrabold block leading-tight text-white drop-shadow-xs">
+            <span className="text-[11px] sm:text-xs font-extrabold block leading-tight text-white drop-shadow-sm">
               Web app ini gratis & bebas iklan.
             </span>
             <span className="text-[10px] text-amber-200 block leading-tight font-medium">
@@ -51,7 +51,7 @@ export const TrakteerWidget: React.FC = () => {
 
       {/* Direct In-App Modal (Without Leaving the Page) */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fadeIn no-print">
+        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-fadeIn no-print">
           <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden relative max-h-[92vh] flex flex-col">
             
             {/* Modal Header */}
@@ -131,7 +131,7 @@ export const TrakteerWidget: React.FC = () => {
                 </div>
 
                 {/* Simulated Authentic QR Code Frame */}
-                <div className="inline-block p-3 bg-white rounded-2xl border-2 border-dashed border-[#BE1E2D]/50 shadow-xs">
+                <div className="inline-block p-3 bg-white rounded-2xl border-2 border-dashed border-[#BE1E2D]/50 shadow-sm">
                   <div className="w-36 h-36 bg-slate-900 rounded-xl p-2 flex flex-col items-center justify-center text-white relative overflow-hidden">
                     {/* SVG QR Code Pattern */}
                     <svg viewBox="0 0 100 100" className="w-full h-full text-white fill-current">

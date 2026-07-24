@@ -40,7 +40,7 @@ export const KedisiplinanView: React.FC = () => {
   return (
     <div className="space-y-6 animate-fadeIn">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm">
         <div>
           <h2 className="text-xl font-extrabold text-slate-800 flex items-center gap-2">
             <Award className="w-6 h-6 text-amber-600" />
@@ -54,7 +54,7 @@ export const KedisiplinanView: React.FC = () => {
         {canEdit && (
           <button
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Input Prestasi / Catatan
           </button>
@@ -113,7 +113,7 @@ export const KedisiplinanView: React.FC = () => {
 
       {/* Input Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-emerald-200 animate-fadeIn">
             <h3 className="text-base font-extrabold text-slate-800 mb-4">Input Catatan Prestasi / Karakter</h3>
             <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">

@@ -59,7 +59,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRapor, onOpenDocs }) => {
             {/* Documentation & Source Code Button */}
             <button
               onClick={onOpenDocs}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs shadow-xs transition-colors cursor-pointer border border-emerald-700"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-bold text-xs shadow-sm transition-colors cursor-pointer border border-emerald-700"
               title="Lihat Dokumentasi & Unduh Source Code"
             >
               <Code2 className="w-3.5 h-3.5" />

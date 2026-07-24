@@ -121,7 +121,7 @@ export const RaporDigitalModal: React.FC<RaporDigitalModalProps> = ({ santri, on
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
       <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
         {/* Modal Top Bar (Hidden in Print) */}
         <div className="no-print bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
@@ -139,13 +139,13 @@ export const RaporDigitalModal: React.FC<RaporDigitalModalProps> = ({ santri, on
           <div className="flex items-center gap-2">
             <button
               onClick={handleDownloadPDF}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-emerald-950 font-bold text-xs shadow-sm transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" /> Unduh PDF
             </button>
             <button
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs shadow-sm transition-colors cursor-pointer"
             >
               <Printer className="w-4 h-4" /> Cetak Rapor
             </button>

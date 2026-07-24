@@ -81,11 +81,11 @@ export const JuzGrid: React.FC<JuzGridProps> = ({ santri }) => {
       {/* Legend */}
       <div className="flex flex-wrap items-center gap-4 my-4 text-xs font-medium text-slate-600">
         <div className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded bg-emerald-700 shadow-xs inline-block" />
+          <span className="w-3.5 h-3.5 rounded bg-emerald-700 shadow-sm inline-block" />
           <span>Selesai & Mutqin ({completedCount} Juz)</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-3.5 h-3.5 rounded bg-amber-500 shadow-xs inline-block animate-pulse" />
+          <span className="w-3.5 h-3.5 rounded bg-amber-500 shadow-sm inline-block animate-pulse" />
           <span>Sedang Berjalan (Juz {inProgressJuz})</span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -102,7 +102,7 @@ export const JuzGrid: React.FC<JuzGridProps> = ({ santri }) => {
 
           let btnClass = 'bg-slate-50 border-slate-200 text-slate-500 hover:border-emerald-300';
           if (isCompleted) {
-            btnClass = 'bg-emerald-700 border-emerald-800 text-white font-bold shadow-xs hover:bg-emerald-800';
+            btnClass = 'bg-emerald-700 border-emerald-800 text-white font-bold shadow-sm hover:bg-emerald-800';
           } else if (isInProgress) {
             btnClass = 'bg-amber-500 border-amber-600 text-white font-bold ring-2 ring-amber-300 ring-offset-1 animate-pulse';
           }

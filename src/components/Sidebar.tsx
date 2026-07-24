@@ -62,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
               onClick={() => setActiveTab(item.id)}
               className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-emerald-800 text-white shadow-xs font-bold'
+                  ? 'bg-emerald-800 text-white shadow-sm font-bold'
                   : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-900'
               }`}
             >

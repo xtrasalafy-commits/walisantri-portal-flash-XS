@@ -95,7 +95,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Card 1: Hafalan */}
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Progress Hafalan</span>
             <div className="p-2 bg-emerald-50 text-emerald-800 rounded-xl">
@@ -119,7 +119,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
         </div>
 
         {/* Card 2: Nilai Rata-rata */}
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Rata-rata Akademik</span>
             <div className="p-2 bg-amber-50 text-amber-700 rounded-xl">
@@ -137,7 +137,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
         </div>
 
         {/* Card 3: Kesehatan */}
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Kondisi Fisik & UKS</span>
             <div className="p-2 bg-rose-50 text-rose-700 rounded-xl">
@@ -155,7 +155,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
         </div>
 
         {/* Card 4: Keuangan */}
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs hover:shadow-md transition-shadow">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Status Syahriyah (SPP)</span>
             <div className="p-2 bg-teal-50 text-teal-700 rounded-xl">
@@ -192,7 +192,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Latest Tahfidz Setoran */}
-        <div className="bg-white p-5 md:p-6 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 md:p-6 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between pb-4 border-b border-emerald-50">
             <div className="flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-800" />
@@ -228,7 +228,7 @@ export const DashboardWali: React.FC<DashboardWaliProps> = ({ onOpenRapor }) => 
         </div>
 
         {/* Latest Prestasi & UKS */}
-        <div className="bg-white p-5 md:p-6 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 md:p-6 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between pb-4 border-b border-emerald-50">
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-amber-600" />

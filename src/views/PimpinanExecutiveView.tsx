@@ -31,7 +31,7 @@ export const PimpinanExecutiveView: React.FC = () => {
 
       {/* 4 Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Rata-rata Capaian Tahfidz</span>
             <BookOpen className="w-4 h-4 text-emerald-800" />
@@ -42,7 +42,7 @@ export const PimpinanExecutiveView: React.FC = () => {
           <p className="text-[11px] text-emerald-700 font-semibold mt-1">48.2% menuju target kelulusan</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Rata-rata Akademik</span>
             <Award className="w-4 h-4 text-amber-600" />
@@ -53,7 +53,7 @@ export const PimpinanExecutiveView: React.FC = () => {
           <p className="text-[11px] text-slate-500 mt-1">Dari {nilaiList.length} evaluasi semester ini</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Kesehatan Santri</span>
             <HeartPulse className="w-4 h-4 text-rose-600" />
@@ -64,7 +64,7 @@ export const PimpinanExecutiveView: React.FC = () => {
           <p className="text-[11px] text-slate-500 mt-1">Klinik UKS beroperasi normal 24 jam</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-xs">
+        <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500">Realisasi SPP & Syahriyah</span>
             <CreditCard className="w-4 h-4 text-teal-700" />
@@ -77,7 +77,7 @@ export const PimpinanExecutiveView: React.FC = () => {
       </div>
 
       {/* Santri Progress Table */}
-      <div className="bg-white rounded-2xl border border-emerald-100 shadow-xs overflow-hidden">
+      <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm overflow-hidden">
         <div className="p-4 bg-emerald-50/60 border-b border-emerald-100 text-xs font-bold text-emerald-900 uppercase">
           Rekapitulasi Santri Seluruh Asrama
         </div>
