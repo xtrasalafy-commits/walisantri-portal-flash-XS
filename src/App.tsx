@@ -16,6 +16,7 @@ import { KedisiplinanView } from './views/KedisiplinanView';
 import { PengumumanView } from './views/PengumumanView';
 import { AdminManagementView } from './views/AdminManagementView';
 import { PimpinanExecutiveView } from './views/PimpinanExecutiveView';
+import { SuperAdminView } from './views/SuperAdminView';
 import { LoginView } from './views/LoginView';
 
 const MainLayout: React.FC = () => {
@@ -62,10 +63,13 @@ const MainLayout: React.FC = () => {
           {activeTab === 'keuangan' && <KeuanganView />}
           {activeTab === 'kedisiplinan' && <KedisiplinanView />}
           {activeTab === 'pengumuman' && <PengumumanView />}
-          {activeTab === 'admin-management' && currentRole === 'admin' && (
+          {activeTab === 'admin-management' && ['admin', 'superadmin'].includes(currentRole) && (
             <AdminManagementView />
           )}
-          {activeTab === 'pimpinan-executive' && ['pimpinan', 'admin'].includes(currentRole) && (
+          {activeTab === 'superadmin' && currentRole === 'superadmin' && (
+            <SuperAdminView onClose={() => setActiveTab('dashboard')} />
+          )}
+          {activeTab === 'pimpinan-executive' && ['pimpinan', 'admin', 'superadmin'].includes(currentRole) && (
             <PimpinanExecutiveView />
           )}
         </main>

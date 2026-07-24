@@ -364,6 +364,58 @@ app.post('/api/audit-logs', async (req, res) => {
   }
 });
 
+// Get all profiles (for super admin user management)
+app.get('/api/profiles/all', async (req, res) => {
+  try {
+    const result = await query('SELECT id, user_id, email, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active, created_at FROM profiles ORDER BY created_at DESC');
+    res.json(result.rows);
+  } catch (error) {
+    console.error('Get all profiles error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
+// Update profile
+app.put('/api/profiles/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { email, nama_lengkap, role, no_hp, password } = req.body;
+    const setClauses = [];
+    const values = [];
+    let paramIndex = 1;
+
+    if (email) { setClauses.push(`email = $${paramIndex}`); values.push(email); paramIndex++; }
+    if (nama_lengkap) { setClauses.push(`nama_lengkap = $${paramIndex}`); values.push(nama_lengkap); paramIndex++; }
+    if (role) { setClauses.push(`role = $${paramIndex}`); values.push(role); paramIndex++; }
+    if (no_hp) { setClauses.push(`no_hp = $${paramIndex}`); values.push(no_hp); paramIndex++; }
+    if (password) { setClauses.push(`password = $${paramIndex}`); values.push(password); paramIndex++; }
+
+    if (setClauses.length === 0) {
+      return res.status(400).json({ error: 'Tidak ada data yang diubah' });
+    }
+
+    values.push(id);
+    const sql = `UPDATE profiles SET ${setClauses.join(', ')} WHERE id = $${paramIndex} RETURNING *`;
+    const result = await query(sql, values);
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error('Update profile error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
+// Delete profile
+app.delete('/api/profiles/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await query('DELETE FROM profiles WHERE id = $1', [id]);
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Delete profile error:', error);
+    res.status(500).json({ error: 'Terjadi kesalahan server' });
+  }
+});
+
 // Seed initial data
 app.post('/api/seed', async (req, res) => {
   try {

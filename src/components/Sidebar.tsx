@@ -10,7 +10,8 @@ import {
   Users,
   ShieldCheck,
   BarChart3,
-  LogOut
+  LogOut,
+  Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -23,6 +24,7 @@ export type ActiveTabType =
   | 'kedisiplinan'
   | 'pengumuman'
   | 'admin-management'
+  | 'superadmin'
   | 'pimpinan-executive';
 
 interface SidebarProps {
@@ -41,7 +43,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
     { id: 'keuangan', label: 'Keuangan & SPP', icon: CreditCard, roles: ['wali', 'admin', 'bendahara', 'pimpinan', 'superadmin'] },
     { id: 'kedisiplinan', label: 'Prestasi & Akhlak', icon: Award, roles: ['wali', 'admin', 'ustadz', 'pimpinan', 'superadmin'] },
     { id: 'pengumuman', label: 'Pengumuman Resmi', icon: Bell, roles: ['wali', 'admin', 'ustadz', 'kesehatan', 'bendahara', 'pimpinan', 'superadmin'] },
-    { id: 'admin-management', label: 'Kelola Master & RLS', icon: Users, roles: ['admin', 'superadmin'] },
+    { id: 'admin-management', label: 'Kelola Master', icon: Settings, roles: ['admin', 'superadmin'] },
+    { id: 'superadmin', label: 'Super Admin', icon: ShieldCheck, roles: ['superadmin'] },
     { id: 'pimpinan-executive', label: 'Laporan Eksekutif', icon: BarChart3, roles: ['pimpinan', 'admin', 'superadmin'] }
   ];
 
@@ -77,10 +80,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
       <div className="pt-4 mt-4 border-t border-slate-100 space-y-3">
         <div className="p-3 bg-emerald-50/70 rounded-xl border border-emerald-100/80 text-[11px] text-emerald-900">
           <div className="flex items-center gap-1.5 font-bold mb-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> Supabase RLS Protected
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-700" /> Neon Database Connected
           </div>
           <p className="text-[10px] text-slate-600 leading-tight">
-            Enkripsi data santri aktif. Akses wali terisolasi khusus data putra/putri terdaftar.
+            Data aktif dari PostgreSQL. Akses wali terisolasi khusus data putra/putri terdaftar.
           </p>
         </div>
 
