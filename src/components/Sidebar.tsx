@@ -34,15 +34,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) => 
   const { currentRole, logout } = useAuth();
 
   const menuItems: { id: ActiveTabType; label: string; icon: React.ComponentType<{ className?: string }>; roles: string[] }[] = [
-    { id: 'dashboard', label: 'Ringkasan Santri', icon: Home, roles: ['wali', 'admin', 'ustadz', 'kesehatan', 'bendahara', 'pimpinan'] },
-    { id: 'tahfidz', label: 'Tahfidz Al-Qur\'an', icon: BookOpen, roles: ['wali', 'admin', 'ustadz', 'pimpinan'] },
-    { id: 'akademik', label: 'Nilai & Akademik', icon: GraduationCap, roles: ['wali', 'admin', 'ustadz', 'pimpinan'] },
-    { id: 'kesehatan', label: 'Rekam Medis UKS', icon: HeartPulse, roles: ['wali', 'admin', 'kesehatan', 'pimpinan'] },
-    { id: 'keuangan', label: 'Keuangan & SPP', icon: CreditCard, roles: ['wali', 'admin', 'bendahara', 'pimpinan'] },
-    { id: 'kedisiplinan', label: 'Prestasi & Akhlak', icon: Award, roles: ['wali', 'admin', 'ustadz', 'pimpinan'] },
-    { id: 'pengumuman', label: 'Pengumuman Resmi', icon: Bell, roles: ['wali', 'admin', 'ustadz', 'kesehatan', 'bendahara', 'pimpinan'] },
-    { id: 'admin-management', label: 'Kelola Master & RLS', icon: Users, roles: ['admin'] },
-    { id: 'pimpinan-executive', label: 'Laporan Eksekutif', icon: BarChart3, roles: ['pimpinan', 'admin'] }
+    { id: 'dashboard', label: 'Ringkasan Santri', icon: Home, roles: ['wali', 'admin', 'ustadz', 'kesehatan', 'bendahara', 'pimpinan', 'superadmin'] },
+    { id: 'tahfidz', label: 'Tahfidz Al-Qur\'an', icon: BookOpen, roles: ['wali', 'admin', 'ustadz', 'pimpinan', 'superadmin'] },
+    { id: 'akademik', label: 'Nilai & Akademik', icon: GraduationCap, roles: ['wali', 'admin', 'ustadz', 'pimpinan', 'superadmin'] },
+    { id: 'kesehatan', label: 'Rekam Medis UKS', icon: HeartPulse, roles: ['wali', 'admin', 'kesehatan', 'pimpinan', 'superadmin'] },
+    { id: 'keuangan', label: 'Keuangan & SPP', icon: CreditCard, roles: ['wali', 'admin', 'bendahara', 'pimpinan', 'superadmin'] },
+    { id: 'kedisiplinan', label: 'Prestasi & Akhlak', icon: Award, roles: ['wali', 'admin', 'ustadz', 'pimpinan', 'superadmin'] },
+    { id: 'pengumuman', label: 'Pengumuman Resmi', icon: Bell, roles: ['wali', 'admin', 'ustadz', 'kesehatan', 'bendahara', 'pimpinan', 'superadmin'] },
+    { id: 'admin-management', label: 'Kelola Master & RLS', icon: Users, roles: ['admin', 'superadmin'] },
+    { id: 'pimpinan-executive', label: 'Laporan Eksekutif', icon: BarChart3, roles: ['pimpinan', 'admin', 'superadmin'] }
   ];
 
   const filteredMenu = menuItems.filter((m) => m.roles.includes(currentRole));

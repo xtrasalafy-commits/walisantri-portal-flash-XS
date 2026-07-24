@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'ustadz' | 'kesehatan' | 'bendahara' | 'wali' | 'pimpinan';
+export type UserRole = 'admin' | 'ustadz' | 'kesehatan' | 'bendahara' | 'wali' | 'pimpinan' | 'superadmin';
 
 export interface UserProfile {
   id: string;

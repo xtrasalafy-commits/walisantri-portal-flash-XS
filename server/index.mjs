@@ -15,7 +15,7 @@ app.use(express.json());
 // Login - get profile by email
 app.post('/api/auth/login', async (req, res) => {
   try {
-    const { email } = req.body;
+    const { email, password } = req.body;
     const result = await query('SELECT * FROM profiles WHERE email = $1 LIMIT 1', [email.toLowerCase()]);
     
     if (result.rows.length === 0) {
@@ -23,6 +23,11 @@ app.post('/api/auth/login', async (req, res) => {
     }
 
     const user = result.rows[0];
+
+    if (!user.password || user.password !== password) {
+      return res.json({ success: false, message: 'Kata sandi tidak sesuai' });
+    }
+
     res.json({
       success: true,
       message: `Berhasil masuk sebagai ${user.nama_lengkap}`,
@@ -363,7 +368,25 @@ app.post('/api/audit-logs', async (req, res) => {
 app.post('/api/seed', async (req, res) => {
   try {
     await query(
-      "INSERT INTO profiles (id, user_id, email, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_admin', 'usr_admin', 'admin@arrhman-alfirdaus.ponpes.id', 'Ustadz Ridwan Hakim, M.Pd.I', 'admin', '0812-3456-7890', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_admin', 'usr_admin', 'admin@arrhman-alfirdaus.ponpes.id', 'admin123', 'Ustadz Ridwan Hakim, M.Pd.I', 'admin', '0812-3456-7890', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_superadmin', 'usr_superadmin', 'gudiperpustakaan@arrhman-alfirdaus.ponpes.id', 'superadmin123', 'Gugus Perpustakaan', 'superadmin', '0812-0000-0000', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_ustadz_1', 'usr_ustadz_1', 'ustadz.fauzi@arrhman-alfirdaus.ponpes.id', 'ustadz123', 'Ustadz Ahmad Fauzi, Al-Hafidz', 'ustadz', '0813-8877-6655', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_medis', 'usr_medis', 'medis@arrhman-alfirdaus.ponpes.id', 'medis123', 'dr. Nurul Fitriah / Ns. Hendra', 'kesehatan', '0812-9900-3344', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_bendahara', 'usr_bendahara', 'bendahara@arrhman-alfirdaus.ponpes.id', 'bendahara123', 'Ustadzah Maryam Zulaikha, S.E.', 'bendahara', '0812-7766-5544', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_wali_1', 'usr_wali_1', 'wali.budi@gmail.com', 'wali123', 'Bapak Budi Pratama, S.T.', 'wali', '0811-2233-4455', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
+    );
+    await query(
+      "INSERT INTO profiles (id, user_id, email, password, nama_lengkap, role, no_hp, pondok_id, avatar_url, is_active) VALUES ('usr_pimpinan', 'usr_pimpinan', 'kiai.hasan@arrhman-alfirdaus.ponpes.id', 'pimpinan123', 'K.H. Hasan Abdullah, Lc., M.A.', 'pimpinan', '0811-1122-3344', 'arrhman_alfirdaus_01', 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&auto=format&fit=crop&q=80', true) ON CONFLICT (user_id) DO NOTHING"
     );
     
     await query(

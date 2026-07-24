@@ -87,9 +87,10 @@ export const LoginView: React.FC = () => {
           <div className="mt-6 p-4 bg-emerald-50 rounded-xl border border-emerald-100">
             <p className="text-[10px] font-bold text-emerald-800 mb-1 uppercase tracking-wider">Demo Akun:</p>
             <div className="text-[11px] text-slate-600 space-y-0.5">
-              <p><span className="font-semibold">Admin:</span> admin@arrhman-alfirdaus.ponpes.id</p>
-              <p><span className="font-semibold">Wali:</span> wali.budi@gmail.com</p>
-              <p><span className="font-semibold">Ustadz:</span> ustadz.fauzi@arrhman-alfirdaus.ponpes.id</p>
+              <p><span className="font-semibold">Super Admin:</span> gudiperpustakaan@arrhman-alfirdaus.ponpes.id / superadmin123</p>
+              <p><span className="font-semibold">Admin:</span> admin@arrhman-alfirdaus.ponpes.id / admin123</p>
+              <p><span className="font-semibold">Wali:</span> wali.budi@gmail.com / wali123</p>
+              <p><span className="font-semibold">Ustadz:</span> ustadz.fauzi@arrhman-alfirdaus.ponpes.id / ustadz123</p>
             </div>
           </div>
         </div>

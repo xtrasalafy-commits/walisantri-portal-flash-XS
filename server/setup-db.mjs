@@ -14,6 +14,7 @@ async function setup() {
         id TEXT PRIMARY KEY,
         user_id TEXT UNIQUE NOT NULL,
         email TEXT UNIQUE NOT NULL,
+        password TEXT NOT NULL,
         nama_lengkap TEXT NOT NULL,
         role TEXT NOT NULL,
         no_hp TEXT NOT NULL,

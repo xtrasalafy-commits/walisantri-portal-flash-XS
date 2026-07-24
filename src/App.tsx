@@ -6,7 +6,6 @@ import { Sidebar, ActiveTabType } from './components/Sidebar';
 import { RaporDigitalModal } from './components/RaporDigitalModal';
 import { TrakteerWidget } from './components/TrakteerWidget';
 import { DocumentationModal } from './components/DocumentationModal';
-import { RoleQuickBar } from './components/RoleQuickBar';
 
 import { DashboardWali } from './views/DashboardWali';
 import { AkademikView } from './views/AkademikView';
@@ -42,7 +41,6 @@ const MainLayout: React.FC = () => {
     <div className="min-h-screen bg-[#F8FAF6] text-slate-800 flex flex-col antialiased relative">
       
       {/* Top Navbar */}
-      <RoleQuickBar />
       <Navbar
         onOpenRapor={() => setShowRaporModal(true)}
         onOpenDocs={() => setShowDocsModal(true)}
