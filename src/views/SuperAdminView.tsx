@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Users,
   Plus,
@@ -25,6 +25,8 @@ import {
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
+
+const API_BASE = import.meta.env.DEV ? 'http://localhost:3000' : '/api';
 
 type RoleFilter = 'all' | 'admin' | 'ustadz' | 'kesehatan' | 'bendahara' | 'wali' | 'pimpinan' | 'superadmin';
 
@@ -55,7 +57,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
 
   const fetchStats = async () => {
     try {
-      const res = await fetch('http://localhost:3000/api/stats');
+      const res = await fetch(`${API_BASE}/api/stats`);
       if (res.ok) {
         const data = await res.json();
         setStats(data);
@@ -68,7 +70,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:3000/api/profiles/all');
+      const res = await fetch(`${API_BASE}/api/profiles/all`);
       if (res.ok) {
         const data = await res.json();
         setUsers(data);
@@ -83,7 +85,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const fetchSantri = async () => {
     try {
       setSantriLoading(true);
-      const res = await fetch('http://localhost:3000/api/santri');
+      const res = await fetch(`${API_BASE}/api/santri`);
       if (res.ok) {
         const data = await res.json();
         setSantri(data);
@@ -113,13 +115,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const handleSaveUser = async () => {
     try {
       if (editingUser) {
-        await fetch(`http://localhost:3000/api/profiles/${editingUser.id}`, {
+        await fetch(`${API_BASE}/api/profiles/${editingUser.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
         });
       } else {
-        await fetch('http://localhost:3000/api/profiles', {
+        await fetch(`${API_BASE}/api/profiles`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(formData)
@@ -138,7 +140,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const handleDeleteUser = async (id: string) => {
     if (!confirm('Hapus user ini?')) return;
     try {
-      await fetch(`http://localhost:3000/api/profiles/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE}/api/profiles/${id}`, { method: 'DELETE' });
       fetchUsers();
       fetchStats();
     } catch (e) {
@@ -149,13 +151,13 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const handleSaveSantri = async () => {
     try {
       if (editingSantri) {
-        await fetch(`http://localhost:3000/api/santri/${editingSantri.id}`, {
+        await fetch(`${API_BASE}/api/santri/${editingSantri.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(santriFormData)
         });
       } else {
-        await fetch('http://localhost:3000/api/santri', {
+        await fetch(`${API_BASE}/api/santri`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(santriFormData)
@@ -174,7 +176,7 @@ export const SuperAdminView: React.FC<SuperAdminViewProps> = ({ onClose }) => {
   const handleDeleteSantri = async (id: string) => {
     if (!confirm('Hapus santri ini?')) return;
     try {
-      await fetch(`http://localhost:3000/api/santri/${id}`, { method: 'DELETE' });
+      await fetch(`${API_BASE}/api/santri/${id}`, { method: 'DELETE' });
       fetchSantri();
       fetchStats();
     } catch (e) {
