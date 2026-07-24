@@ -10,18 +10,8 @@ import {
   Notifikasi,
   AuditLog
 } from '../types/database';
-import {
-  INITIAL_SANTRIS,
-  INITIAL_NILAI,
-  INITIAL_HAFALAN,
-  INITIAL_KESEHATAN,
-  INITIAL_PEMBAYARAN,
-  INITIAL_PELANGGARAN_PRESTASI,
-  INITIAL_PENGUMUMAN,
-  INITIAL_NOTIFIKASI,
-  INITIAL_AUDIT_LOGS
-} from '../services/mockData';
 import { useAuth } from './AuthContext';
+import { db } from '../utils/database';
 
 interface DataContextType {
   santris: Santri[];
@@ -36,17 +26,18 @@ interface DataContextType {
   pengumumanList: Pengumuman[];
   notifikasiList: Notifikasi[];
   auditLogs: AuditLog[];
+  loading: boolean;
   // Actions
-  addNilai: (item: Omit<NilaiAkademik, 'id'>) => void;
-  addHafalan: (item: Omit<SetoranHafalan, 'id'>) => void;
-  addKesehatan: (item: Omit<Kesehatan, 'id'>) => void;
-  addPembayaran: (item: Omit<Pembayaran, 'id'>) => void;
-  updateStatusPembayaran: (id: string, status: 'LUNAS' | 'BELUM BAYAR' | 'MENUNGGU VERIFIKASI') => void;
-  addPelanggaranPrestasi: (item: Omit<PelanggaranPrestasi, 'id'>) => void;
-  addPengumuman: (item: Omit<Pengumuman, 'id'>) => void;
-  markNotifikasiAsRead: (id: string) => void;
-  addAuditLog: (aksi: AuditLog['aksi'], tabel: string, recordId: string, deskripsi: string) => void;
-  resetAllData: () => void;
+  addNilai: (item: Omit<NilaiAkademik, 'id'>) => Promise<void>;
+  addHafalan: (item: Omit<SetoranHafalan, 'id'>) => Promise<void>;
+  addKesehatan: (item: Omit<Kesehatan, 'id'>) => Promise<void>;
+  addPembayaran: (item: Omit<Pembayaran, 'id'>) => Promise<void>;
+  updateStatusPembayaran: (id: string, status: 'LUNAS' | 'BELUM BAYAR' | 'MENUNGGU VERIFIKASI') => Promise<void>;
+  addPelanggaranPrestasi: (item: Omit<PelanggaranPrestasi, 'id'>) => Promise<void>;
+  addPengumuman: (item: Omit<Pengumuman, 'id'>) => Promise<void>;
+  markNotifikasiAsRead: (id: string) => Promise<void>;
+  addAuditLog: (aksi: AuditLog['aksi'], tabel: string, recordId: string, deskripsi: string) => Promise<void>;
+  refreshData: () => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -54,86 +45,88 @@ const DataContext = createContext<DataContextType | undefined>(undefined);
 export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { currentUser, currentRole, canAccessSantri } = useAuth();
 
-  const [santris, setSantris] = useState<Santri[]>(() => {
-    const saved = localStorage.getItem('ws_santris');
-    return saved ? JSON.parse(saved) : INITIAL_SANTRIS;
-  });
+  const [santris, setSantris] = useState<Santri[]>([]);
+  const [nilaiList, setNilaiList] = useState<NilaiAkademik[]>([]);
+  const [hafalanList, setHafalanList] = useState<SetoranHafalan[]>([]);
+  const [kesehatanList, setKesehatanList] = useState<Kesehatan[]>([]);
+  const [pembayaranList, setPembayaranList] = useState<Pembayaran[]>([]);
+  const [pelanggaranPrestasiList, setPelanggaranPrestasiList] = useState<PelanggaranPrestasi[]>([]);
+  const [pengumumanList, setPengumumanList] = useState<Pengumuman[]>([]);
+  const [notifikasiList, setNotifikasiList] = useState<Notifikasi[]>([]);
+  const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const [nilaiList, setNilaiList] = useState<NilaiAkademik[]>(() => {
-    const saved = localStorage.getItem('ws_nilai');
-    return saved ? JSON.parse(saved) : INITIAL_NILAI;
-  });
+  const loadData = async () => {
+    if (!currentUser) {
+      setLoading(false);
+      return;
+    }
 
-  const [hafalanList, setHafalanList] = useState<SetoranHafalan[]>(() => {
-    const saved = localStorage.getItem('ws_hafalan');
-    return saved ? JSON.parse(saved) : INITIAL_HAFALAN;
-  });
+    try {
+      setLoading(true);
+      let allSantris: Santri[] = [];
+      
+      if (currentRole === 'wali') {
+        const wali = await db.getWaliByUserId(currentUser.user_id);
+        if (wali) {
+          allSantris = await db.getSantriByWali(wali.id);
+        }
+      } else {
+        allSantris = await db.getAllSantri();
+      }
+      
+      // Load all related data for accessible santris
+      const santriIds = allSantris.map(s => s.id);
+      
+      const [logsResult, semuaPengumumanResult, notifikasiResult] = await Promise.all([
+        db.getAllAuditLogs().catch(() => []),
+        db.getAllPengumuman().catch(() => []),
+        currentRole === 'wali' 
+          ? db.getNotifikasiByUser(currentUser.user_id).catch(() => [])
+          : Promise.resolve([] as Notifikasi[]),
+      ]);
 
-  const [kesehatanList, setKesehatanList] = useState<Kesehatan[]>(() => {
-    const saved = localStorage.getItem('ws_kesehatan');
-    return saved ? JSON.parse(saved) : INITIAL_KESEHATAN;
-  });
+      // For each santri, load their specific data
+      const nilaiPromises = santriIds.map(id => db.getNilaiBySantri(id));
+      const hafalanPromises = santriIds.map(id => db.getHafalanBySantri(id));
+      const kesehatanPromises = santriIds.map(id => db.getKesehatanBySantri(id));
+      const pembayaranPromises = santriIds.map(id => db.getPembayaranBySantri(id));
+      const pelanggaranPromises = santriIds.map(id => db.getPelanggaranPrestasiBySantri(id));
 
-  const [pembayaranList, setPembayaranList] = useState<Pembayaran[]>(() => {
-    const saved = localStorage.getItem('ws_pembayaran');
-    return saved ? JSON.parse(saved) : INITIAL_PEMBAYARAN;
-  });
+      const [nilaiResults, hafalanResults, kesehatanResults, pembayaranResults, pelanggaranResults] = await Promise.all([
+        Promise.all(nilaiPromises),
+        Promise.all(hafalanPromises),
+        Promise.all(kesehatanPromises),
+        Promise.all(pembayaranPromises),
+        Promise.all(pelanggaranPromises),
+      ]);
 
-  const [pelanggaranPrestasiList, setPelanggaranPrestasiList] = useState<PelanggaranPrestasi[]>(() => {
-    const saved = localStorage.getItem('ws_pelanggaran');
-    return saved ? JSON.parse(saved) : INITIAL_PELANGGARAN_PRESTASI;
-  });
+      setSantris(allSantris);
+      setNilaiList(nilaiResults.flat());
+      setHafalanList(hafalanResults.flat());
+      setKesehatanList(kesehatanResults.flat());
+      setPembayaranList(pembayaranResults.flat());
+      setPelanggaranPrestasiList(pelanggaranResults.flat());
+      setPengumumanList(semuaPengumumanResult);
+      setNotifikasiList(notifikasiResult);
+      setAuditLogs(logsResult);
+    } catch (error) {
+      console.error('Error loading data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  const [pengumumanList, setPengumumanList] = useState<Pengumuman[]>(() => {
-    const saved = localStorage.getItem('ws_pengumuman');
-    return saved ? JSON.parse(saved) : INITIAL_PENGUMUMAN;
-  });
-
-  const [notifikasiList, setNotifikasiList] = useState<Notifikasi[]>(() => {
-    const saved = localStorage.getItem('ws_notifikasi');
-    return saved ? JSON.parse(saved) : INITIAL_NOTIFIKASI;
-  });
-
-  const [auditLogs, setAuditLogs] = useState<AuditLog[]>(() => {
-    const saved = localStorage.getItem('ws_audit_logs');
-    return saved ? JSON.parse(saved) : INITIAL_AUDIT_LOGS;
-  });
-
-  // Storage sync
   useEffect(() => {
-    localStorage.setItem('ws_santris', JSON.stringify(santris));
-  }, [santris]);
-  useEffect(() => {
-    localStorage.setItem('ws_nilai', JSON.stringify(nilaiList));
-  }, [nilaiList]);
-  useEffect(() => {
-    localStorage.setItem('ws_hafalan', JSON.stringify(hafalanList));
-  }, [hafalanList]);
-  useEffect(() => {
-    localStorage.setItem('ws_kesehatan', JSON.stringify(kesehatanList));
-  }, [kesehatanList]);
-  useEffect(() => {
-    localStorage.setItem('ws_pembayaran', JSON.stringify(pembayaranList));
-  }, [pembayaranList]);
-  useEffect(() => {
-    localStorage.setItem('ws_pelanggaran', JSON.stringify(pelanggaranPrestasiList));
-  }, [pelanggaranPrestasiList]);
-  useEffect(() => {
-    localStorage.setItem('ws_pengumuman', JSON.stringify(pengumumanList));
-  }, [pengumumanList]);
-  useEffect(() => {
-    localStorage.setItem('ws_notifikasi', JSON.stringify(notifikasiList));
-  }, [notifikasiList]);
-  useEffect(() => {
-    localStorage.setItem('ws_audit_logs', JSON.stringify(auditLogs));
-  }, [auditLogs]);
+    loadData();
+  }, [currentUser, currentRole]);
 
   // Accessible santris based on RLS rules
   const accessibleSantris = santris.filter((s) => canAccessSantri(s.wali_id));
 
   // Active santri selection for parent view
   const [activeSantriId, setActiveSantriId] = useState<string>(() => {
-    return accessibleSantris[0]?.id || santris[0]?.id || 'snt_01';
+    return accessibleSantris[0]?.id || santris[0]?.id || '';
   });
 
   // Keep activeSantri valid when switching roles
@@ -148,11 +141,8 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const activeSantri = santris.find((s) => s.id === activeSantriId) || accessibleSantris[0] || null;
 
-  const addAuditLog = (aksi: AuditLog['aksi'], tabel: string, recordId: string, deskripsi: string) => {
-    const now = new Date();
-    const formattedDate = now.toISOString().slice(0, 19).replace('T', ' ');
-    const newLog: AuditLog = {
-      id: 'aud_' + Date.now(),
+  const addAuditLog = async (aksi: AuditLog['aksi'], tabel: string, recordId: string, deskripsi: string) => {
+    const newLog: Omit<AuditLog, 'id'> = {
       user_id: currentUser?.user_id || 'system',
       user_nama: currentUser?.nama_lengkap || 'Pengguna',
       role: currentRole,
@@ -160,21 +150,20 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       tabel,
       record_id: recordId,
       deskripsi,
-      timestamp: formattedDate
+      timestamp: new Date().toISOString().slice(0, 19).replace('T', ' ')
     };
-    setAuditLogs((prev) => [newLog, ...prev]);
+    await db.insertAuditLog(newLog);
+    setAuditLogs((prev) => [{ id: 'aud_' + Date.now(), ...newLog }, ...prev]);
   };
 
-  const addNilai = (item: Omit<NilaiAkademik, 'id'>) => {
-    const id = 'nil_' + Date.now();
-    const newRecord: NilaiAkademik = { id, ...item };
+  const addNilai = async (item: Omit<NilaiAkademik, 'id'>) => {
+    const newRecord = await db.insertNilai(item);
     setNilaiList((prev) => [newRecord, ...prev]);
-    addAuditLog('CREATE', 'nilai_akademik', id, `Input nilai mapel ${item.mata_pelajaran} (${item.nilai}) untuk santri ID ${item.santri_id}`);
+    await addAuditLog('CREATE', 'nilai_akademik', newRecord.id, `Input nilai mapel ${item.mata_pelajaran} (${item.nilai}) untuk santri ID ${item.santri_id}`);
   };
 
-  const addHafalan = (item: Omit<SetoranHafalan, 'id'>) => {
-    const id = 'haf_' + Date.now();
-    const newRecord: SetoranHafalan = { id, ...item };
+  const addHafalan = async (item: Omit<SetoranHafalan, 'id'>) => {
+    const newRecord = await db.insertHafalan(item);
     setHafalanList((prev) => [newRecord, ...prev]);
 
     // Also update student's completed Juz count if they advanced
@@ -192,7 +181,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       );
     }
 
-    addAuditLog('CREATE', 'setoran_hafalan', id, `Input setoran ${item.surah} (Juz ${item.juz}) santri ID ${item.santri_id}`);
+    await addAuditLog('CREATE', 'setoran_hafalan', newRecord.id, `Input setoran ${item.surah} (Juz ${item.juz}) santri ID ${item.santri_id}`);
 
     // Create automatic parent notification
     const newNotif: Notifikasi = {
@@ -208,11 +197,10 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setNotifikasiList((prev) => [newNotif, ...prev]);
   };
 
-  const addKesehatan = (item: Omit<Kesehatan, 'id'>) => {
-    const id = 'kes_' + Date.now();
-    const newRecord: Kesehatan = { id, ...item };
+  const addKesehatan = async (item: Omit<Kesehatan, 'id'>) => {
+    const newRecord = await db.insertKesehatan(item);
     setKesehatanList((prev) => [newRecord, ...prev]);
-    addAuditLog('CREATE', 'kesehatan', id, `Input rekam medis ${item.diagnosis} santri ID ${item.santri_id}`);
+    await addAuditLog('CREATE', 'kesehatan', newRecord.id, `Input rekam medis ${item.diagnosis} santri ID ${item.santri_id}`);
 
     // Alert notification to parent
     const newNotif: Notifikasi = {
@@ -228,18 +216,23 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setNotifikasiList((prev) => [newNotif, ...prev]);
   };
 
-  const addPembayaran = (item: Omit<Pembayaran, 'id'>) => {
-    const id = 'pem_' + Date.now();
-    const newRecord: Pembayaran = { id, ...item };
+  const addPembayaran = async (item: Omit<Pembayaran, 'id'>) => {
+    const newRecord = await db.insertPembayaran(item);
     setPembayaranList((prev) => [newRecord, ...prev]);
-    addAuditLog('CREATE', 'pembayaran', id, `Input tagihan ${item.jenis_tagihan} nominal Rp ${item.nominal.toLocaleString('id-ID')}`);
+    await addAuditLog('CREATE', 'pembayaran', newRecord.id, `Input tagihan ${item.jenis_tagihan} nominal Rp ${item.nominal.toLocaleString('id-ID')}`);
   };
 
-  const updateStatusPembayaran = (id: string, status: 'LUNAS' | 'BELUM BAYAR' | 'MENUNGGU VERIFIKASI') => {
+  const updateStatusPembayaran = async (id: string, status: 'LUNAS' | 'BELUM BAYAR' | 'MENUNGGU VERIFIKASI') => {
+    const nowFormatted = new Date().toISOString().slice(0, 10);
+    const updated = await db.updatePembayaranStatus(
+      id, 
+      status, 
+      status === 'LUNAS' ? nowFormatted : undefined,
+      status === 'LUNAS' ? undefined : `KW-${Date.now().toString().slice(-6)}`
+    );
     setPembayaranList((prev) =>
       prev.map((p) => {
         if (p.id === id) {
-          const nowFormatted = new Date().toISOString().slice(0, 10);
           return {
             ...p,
             status,
@@ -250,39 +243,28 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return p;
       })
     );
-    addAuditLog('VERIFIKASI_BAYAR', 'pembayaran', id, `Verifikasi status pembayaran ID ${id} menjadi ${status}`);
+    await addAuditLog('VERIFIKASI_BAYAR', 'pembayaran', id, `Verifikasi status pembayaran ID ${id} menjadi ${status}`);
   };
 
-  const addPelanggaranPrestasi = (item: Omit<PelanggaranPrestasi, 'id'>) => {
-    const id = 'plg_' + Date.now();
-    const newRecord: PelanggaranPrestasi = { id, ...item };
+  const addPelanggaranPrestasi = async (item: Omit<PelanggaranPrestasi, 'id'>) => {
+    const newRecord = await db.insertPelanggaranPrestasi(item);
     setPelanggaranPrestasiList((prev) => [newRecord, ...prev]);
-    addAuditLog('CREATE', 'pelanggaran_prestasi', id, `Pencatatan ${item.jenis}: "${item.judul}" (${item.poin > 0 ? '+' : ''}${item.poin} poin)`);
+    await addAuditLog('CREATE', 'pelanggaran_prestasi', newRecord.id, `Pencatatan ${item.jenis}: "${item.judul}" (${item.poin > 0 ? '+' : ''}${item.poin} poin)`);
   };
 
-  const addPengumuman = (item: Omit<Pengumuman, 'id'>) => {
-    const id = 'pgm_' + Date.now();
-    const newRecord: Pengumuman = { id, ...item };
+  const addPengumuman = async (item: Omit<Pengumuman, 'id'>) => {
+    const newRecord = await db.insertPengumuman(item);
     setPengumumanList((prev) => [newRecord, ...prev]);
-    addAuditLog('CREATE', 'pengumuman', id, `Terbit pengumuman baru: "${item.judul}"`);
+    await addAuditLog('CREATE', 'pengumuman', newRecord.id, `Terbit pengumuman baru: "${item.judul}"`);
   };
 
-  const markNotifikasiAsRead = (id: string) => {
+  const markNotifikasiAsRead = async (id: string) => {
+    await db.markNotifikasiAsRead(id);
     setNotifikasiList((prev) => prev.map((n) => (n.id === id ? { ...n, dibaca: true } : n)));
   };
 
-  const resetAllData = () => {
-    setSantris(INITIAL_SANTRIS);
-    setNilaiList(INITIAL_NILAI);
-    setHafalanList(INITIAL_HAFALAN);
-    setKesehatanList(INITIAL_KESEHATAN);
-    setPembayaranList(INITIAL_PEMBAYARAN);
-    setPelanggaranPrestasiList(INITIAL_PELANGGARAN_PRESTASI);
-    setPengumumanList(INITIAL_PENGUMUMAN);
-    setNotifikasiList(INITIAL_NOTIFIKASI);
-    setAuditLogs(INITIAL_AUDIT_LOGS);
-    localStorage.clear();
-    addAuditLog('UPDATE', 'system', 'all', 'Reset data simulasi ke data awal pondok');
+  const refreshData = async () => {
+    await loadData();
   };
 
   return (
@@ -300,6 +282,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         pengumumanList,
         notifikasiList,
         auditLogs,
+        loading,
         addNilai,
         addHafalan,
         addKesehatan,
@@ -309,7 +292,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         addPengumuman,
         markNotifikasiAsRead,
         addAuditLog,
-        resetAllData
+        refreshData
       }}
     >
       {children}

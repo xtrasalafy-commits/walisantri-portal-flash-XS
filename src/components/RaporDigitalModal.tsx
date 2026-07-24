@@ -40,13 +40,13 @@ export const RaporDigitalModal: React.FC<RaporDigitalModalProps> = ({ santri, on
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(14);
     doc.setTextColor(22, 101, 52); // Islamic green
-    doc.text('PONDOK PESANTREN AL-HIKMAH ISLAMIC BOARDING SCHOOL', 105, 18, { align: 'center' });
+    doc.text('PONDOK PESANTREN AR-RAHMAN AL-FIRDAUS', 105, 18, { align: 'center' });
     
     doc.setFontSize(10);
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(71, 85, 105);
-    doc.text('SK Kemenag RI No. 510032010045 | Akreditasi A (Unggul)', 105, 24, { align: 'center' });
-    doc.text('Jl. Raya Pendidikan Islam No. 99, Ciawi, Bogor, Jawa Barat - Telp: (0251) 824509', 105, 29, { align: 'center' });
+    doc.text('SK Kemenag RI No. 510032011267 | Akreditasi A (Unggul)', 105, 24, { align: 'center' });
+    doc.text('Jalan Raya Santri KM. 12, Desa Mekarjaya, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat 16620 - Telp: (0251) 862341', 105, 29, { align: 'center' });
     
     doc.setDrawColor(22, 101, 52);
     doc.setLineWidth(0.8);
@@ -132,7 +132,7 @@ export const RaporDigitalModal: React.FC<RaporDigitalModalProps> = ({ santri, on
             <div>
               <h2 className="font-bold text-lg leading-tight">Rapor Digital Terpadu Santri</h2>
               <p className="text-xs text-emerald-200">
-                Pondok Pesantren Al-Hikmah Islamic Boarding School — Semester Genap 2025/2026
+                Pondok Pesantren Ar-Rahman Al-Firdaus — Semester Genap 2025/2026
               </p>
             </div>
           </div>
@@ -166,15 +166,15 @@ export const RaporDigitalModal: React.FC<RaporDigitalModalProps> = ({ santri, on
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </div>
             <h1 className="text-xl md:text-2xl font-extrabold text-emerald-900 tracking-wide uppercase">
-              Pondok Pesantren Al-Hikmah Islamic Boarding School
+              Pondok Pesantren Ar-Rahman Al-Firdaus
             </h1>
             <p className="text-xs md:text-sm font-semibold text-amber-700 mt-0.5">
               Lembaga Pendidikan Al-Qur'an & Dirasah Islamiyah Terpadu
             </p>
             <p className="text-[11px] text-slate-500 mt-1">
-              SK Kemenag RI No. 510032010045 • Akreditasi A (Unggul) • NPSN: 69987210
+              SK Kemenag RI No. 510032011267 • Akreditasi A (Unggul) • NPSN: 69989012
               <br />
-              Jl. Raya Pendidikan Islam No. 99, Ciawi, Bogor, Jawa Barat • Telp: (0251) 824509 • Email: info@alhikmah.ponpes.id
+              Jalan Raya Santri KM. 12, Desa Mekarjaya, Kecamatan Ciampea, Kabupaten Bogor, Jawa Barat 16620 • Telp: (0251) 862341 • Email: info@arrhman-alfirdaus.ponpes.id
             </p>
           </div>
 

@@ -6,6 +6,7 @@ import { Sidebar, ActiveTabType } from './components/Sidebar';
 import { RaporDigitalModal } from './components/RaporDigitalModal';
 import { TrakteerWidget } from './components/TrakteerWidget';
 import { DocumentationModal } from './components/DocumentationModal';
+import { RoleQuickBar } from './components/RoleQuickBar';
 
 import { DashboardWali } from './views/DashboardWali';
 import { AkademikView } from './views/AkademikView';
@@ -16,19 +17,32 @@ import { KedisiplinanView } from './views/KedisiplinanView';
 import { PengumumanView } from './views/PengumumanView';
 import { AdminManagementView } from './views/AdminManagementView';
 import { PimpinanExecutiveView } from './views/PimpinanExecutiveView';
+import { LoginView } from './views/LoginView';
 
 const MainLayout: React.FC = () => {
   const { currentRole } = useAuth();
-  const { activeSantri } = useData();
+  const { activeSantri, loading } = useData();
 
   const [activeTab, setActiveTab] = useState<ActiveTabType>('dashboard');
   const [showRaporModal, setShowRaporModal] = useState(false);
   const [showDocsModal, setShowDocsModal] = useState(false);
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#F8FAF6] flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-emerald-200 border-t-emerald-800 rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-sm text-slate-600 font-medium">Memuat data dari database...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAF6] text-slate-800 flex flex-col antialiased relative">
       
       {/* Top Navbar */}
+      <RoleQuickBar />
       <Navbar
         onOpenRapor={() => setShowRaporModal(true)}
         onOpenDocs={() => setShowDocsModal(true)}
@@ -79,7 +93,7 @@ const MainLayout: React.FC = () => {
       <footer className="no-print bg-white border-t border-emerald-100 py-6 text-center text-xs text-slate-500 mt-auto">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-emerald-950 font-bold">
-            WaliSantri Portal © 2026 — Pondok Pesantren Al-Hikmah Islamic Boarding School
+            WaliSantri Portal © 2026 — Pondok Pesantren Ar-Rahman Al-Firdaus
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -100,6 +114,18 @@ const MainLayout: React.FC = () => {
 };
 
 export function App() {
+  const { isAuthenticated } = useAuth();
+
+  if (!isAuthenticated) {
+    return (
+      <AuthProvider>
+        <DataProvider>
+          <LoginView />
+        </DataProvider>
+      </AuthProvider>
+    );
+  }
+
   return (
     <AuthProvider>
       <DataProvider>

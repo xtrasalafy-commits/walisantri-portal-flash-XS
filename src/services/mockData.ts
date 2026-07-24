@@ -16,7 +16,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_admin',
     user_id: 'usr_admin',
-    email: 'admin@alhikmah.ponpes.id',
+    email: 'admin@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'Ustadz Ridwan Hakim, M.Pd.I',
     role: 'admin',
     no_hp: '0812-3456-7890',
@@ -27,7 +27,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_ustadz_1',
     user_id: 'usr_ustadz_1',
-    email: 'ustadz.fauzi@alhikmah.ponpes.id',
+    email: 'ustadz.fauzi@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'Ustadz Ahmad Fauzi, Al-Hafidz',
     role: 'ustadz',
     no_hp: '0813-8877-6655',
@@ -38,7 +38,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_ustadz_2',
     user_id: 'usr_ustadz_2',
-    email: 'ustadz.zainuddin@alhikmah.ponpes.id',
+    email: 'ustadz.zainuddin@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'Ustadz Zainuddin Mansur, Lc.',
     role: 'ustadz',
     no_hp: '0813-9988-1122',
@@ -49,7 +49,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_medis',
     user_id: 'usr_medis',
-    email: 'medis@alhikmah.ponpes.id',
+    email: 'medis@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'dr. Nurul Fitriah / Ns. Hendra',
     role: 'kesehatan',
     no_hp: '0812-9900-3344',
@@ -60,7 +60,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_bendahara',
     user_id: 'usr_bendahara',
-    email: 'bendahara@alhikmah.ponpes.id',
+    email: 'bendahara@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'Ustadzah Maryam Zulaikha, S.E.',
     role: 'bendahara',
     no_hp: '0812-7766-5544',
@@ -83,7 +83,7 @@ export const INITIAL_PROFILES: UserProfile[] = [
   {
     id: 'usr_pimpinan',
     user_id: 'usr_pimpinan',
-    email: 'kiai.hasan@alhikmah.ponpes.id',
+    email: 'kiai.hasan@arrhman-alfirdaus.ponpes.id',
     nama_lengkap: 'K.H. Hasan Abdullah, Lc., M.A.',
     role: 'pimpinan',
     no_hp: '0811-1122-3344',
@@ -602,7 +602,7 @@ export const INITIAL_PENGUMUMAN: Pengumuman[] = [
     kategori: 'Kunjungan',
     ditujukan_ke: 'Semua Wali',
     is_pinned: true,
-    created_by: 'Sekretariat Pondok Pesantren Al-Hikmah'
+    created_by: 'Sekretariat Pondok Pesantren Ar-Rahman Al-Firdaus'
   },
   {
     id: 'pgm_02',

@@ -48,7 +48,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenRapor, onOpenDocs }) => {
                 </span>
               </div>
               <p className="text-[11px] text-emerald-200 truncate max-w-[200px] sm:max-w-none">
-                Ponpes Al-Hikmah Islamic Boarding School
+                Ponpes Ar-Rahman Al-Firdaus
               </p>
             </div>
           </div>

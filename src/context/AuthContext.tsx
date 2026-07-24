@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile, UserRole } from '../types/database';
-import { INITIAL_PROFILES } from '../services/mockData';
+import { supabase } from '../utils/supabase';
 
 interface AuthContextType {
   currentUser: UserProfile | null;
@@ -17,8 +17,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const AUTH_STORAGE_KEY = 'walisantri_portal_active_user';
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Default to Wali Santri (Bapak Budi Pratama) for the primary parent portal experience
-  const [currentUser, setCurrentUser] = useState<UserProfile>(() => {
+  const [currentUser, setCurrentUser] = useState<UserProfile | null>(() => {
     const saved = localStorage.getItem(AUTH_STORAGE_KEY);
     if (saved) {
       try {
@@ -27,7 +26,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         // fallback
       }
     }
-    return INITIAL_PROFILES.find((p) => p.role === 'wali') || INITIAL_PROFILES[0];
+    return null;
   });
 
   useEffect(() => {
@@ -36,43 +35,85 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, [currentUser]);
 
-  const login = async (email: string, pass: string): Promise<{ success: boolean; message: string }> => {
-    // Basic password validation
-    if (!email || !pass) {
+  const login = async (email: string, password: string): Promise<{ success: boolean; message: string }> => {
+    if (!email || !password) {
       return { success: false, message: 'Harap masukkan alamat email dan kata sandi dengan lengkap.' };
     }
 
-    const found = INITIAL_PROFILES.find((p) => p.email.toLowerCase() === email.toLowerCase());
-    if (found) {
-      setCurrentUser(found);
-      return { success: true, message: `Ahlan wa Sahlan, ${found.nama_lengkap}. Berhasil masuk ke sistem.` };
-    }
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('email', email.toLowerCase())
+        .single();
 
-    return {
-      success: false,
-      message: 'Email atau kata sandi tidak sesuai. Silakan periksa kembali atau hubungi Administrator Pondok.'
-    };
+      if (error || !data) {
+        return {
+          success: false,
+          message: 'Email atau kata sandi tidak sesuai. Silakan periksa kembali atau hubungi Administrator Pondok.'
+        };
+      }
+
+      const user: UserProfile = {
+        id: data.id,
+        user_id: data.user_id,
+        email: data.email,
+        nama_lengkap: data.nama_lengkap,
+        role: data.role as UserRole,
+        no_hp: data.no_hp,
+        pondok_id: data.pondok_id,
+        avatar_url: data.avatar_url,
+        is_active: data.is_active
+      };
+
+      setCurrentUser(user);
+      return { success: true, message: `Ahlan wa Sahlan, ${user.nama_lengkap}. Berhasil masuk ke sistem.` };
+    } catch (error) {
+      return {
+        success: false,
+        message: 'Terjadi kesalahan saat masuk. Silakan coba lagi.'
+      };
+    }
   };
 
   const logout = () => {
-    // Switch to null or default
-    const waliProfile = INITIAL_PROFILES.find((p) => p.role === 'wali') || INITIAL_PROFILES[0];
-    setCurrentUser(waliProfile);
+    setCurrentUser(null);
   };
 
-  const switchRole = (role: UserRole) => {
-    const found = INITIAL_PROFILES.find((p) => p.role === role);
-    if (found) {
-      setCurrentUser(found);
+  const switchRole = async (role: UserRole) => {
+    try {
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('role', role)
+        .limit(1)
+        .single();
+
+      if (error || !data) {
+        return;
+      }
+
+      const user: UserProfile = {
+        id: data.id,
+        user_id: data.user_id,
+        email: data.email,
+        nama_lengkap: data.nama_lengkap,
+        role: data.role as UserRole,
+        no_hp: data.no_hp,
+        pondok_id: data.pondok_id,
+        avatar_url: data.avatar_url,
+        is_active: data.is_active
+      };
+
+      setCurrentUser(user);
+    } catch (error) {
+      console.error('Error switching role:', error);
     }
   };
 
-  // Row-Level Security (RLS) enforcement helper
   const canAccessSantri = (santriWaliId: string): boolean => {
     if (!currentUser) return false;
-    // Admins, Ustadz, Petugas Medis, Bendahara, and Pimpinan can view all santri according to their authorized modules
     if (currentUser.role !== 'wali') return true;
-    // Wali Santri can ONLY access their own children
     return currentUser.wali_id === santriWaliId;
   };
 
@@ -96,7 +137,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
+    throw new Error('useAuth must be used within an AuthContext');
   }
   return context;
 };
