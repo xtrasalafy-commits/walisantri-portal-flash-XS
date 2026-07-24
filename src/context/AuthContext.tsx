@@ -41,7 +41,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     try {
-      const result = await db.post('/auth/login', { email });
+      const result = await db.post('/auth/login', { email, password });
 
       if (!result.success) {
         return {
